@@ -54,7 +54,7 @@ jobs:
           SQL: ${{ matrix.database }}
           SERVER_BRANCH: ${{ matrix.nextcloudVersion }}
           NEXTCLOUD_AUTOINSTALL: 'Yes'
-          NEXTCLOUD_AUTOINSTALL_APPS: oidc groupfolders user_oidc integration_openproject
+          NEXTCLOUD_AUTOINSTALL_APPS: oidc groupfolders user_oidc
           NEXTCLOUD_AUTOINSTALL_APPS_WAIT_TIME: 60
           WITH_REDIS: 'YES'
         ports:
@@ -96,6 +96,33 @@ jobs:
           node-version-file: integration_openproject/package.json
           cache: 'npm'
           cache-dependency-path: 'integration_openproject/package-lock.json'
+
+      - name: Install stable integration_openproject app
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BRANCH_VERSION=$(grep -oPm1 '(?<=<version>)[^<][\d.]+' integration_openproject/appinfo/info.xml)
+          SERIES=$(echo "$BRANCH_VERSION" | cut -d . -f1,2)
+
+          # sorted list of stable releases (excluding nightly releases)
+          STABLE_RELEASE_TAGS=$(gh release list --repo "${GITHUB_REPOSITORY}" --json tagName -q '.[].tagName' \
+            | grep -P '^v[\d.]+$' | sort -rV)
+
+          PATCH_VERSIONS=$(echo "${STABLE_RELEASE_TAGS}" | grep -E "^v${SERIES}\." || true)
+          LATEST_TAG=$(echo "${PATCH_VERSIONS}" | head -n1)
+
+          if [ -z "$LATEST_TAG" ]; then
+            LATEST_TAG=$(echo "${STABLE_RELEASE_TAGS}" | head -n1)
+          fi
+          echo "Branch Version: ${BRANCH_VERSION}, Latest Tag: ${LATEST_TAG}"
+          [ -n "$LATEST_TAG" ] || { echo "No stable release found"; exit 1; }
+
+          # download and enable the app
+          gh release download "${LATEST_TAG}" --repo "${GITHUB_REPOSITORY}" --pattern '*.tar.gz' --dir /tmp/app
+          docker cp /tmp/app nextcloud:/tmp/app
+          docker exec nextcloud bash -c '
+            tar -xzf /tmp/app/*.tar.gz -C /var/www/html/apps &&
+            occ app:enable integration_openproject'
 
       - name: Wait for Nextcloud server to be ready
         run: |
