@@ -8,11 +8,17 @@
 namespace OCA\OpenProject\AppInfo;
 
 use OCP\AppFramework\OCS\OCSBadRequestException;
+use OCP\Config\IUserConfig;
+use OCP\IAppConfig;
 use OCP\IGroup;
 use OCP\IGroupManager;
+use OCP\IL10N;
+use OCP\INavigationManager;
 use OCP\IRequest;
+use OCP\IURLGenerator;
 use OCP\IUser;
 use OCP\IUserManager;
+use OCP\IUserSession;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
@@ -244,6 +250,48 @@ class ApplicationTest extends TestCase {
 			$this->groupManager,
 			$this->userManager,
 			$this->logger
+		);
+	}
+
+	public function testRegisterNavigation(): void {
+		$user = $this->createMock(IUser::class);
+		$user->method('getUID')->willReturn('testUser');
+
+		$userSessionMock = $this->createMock(IUserSession::class);
+		$userSessionMock->method('getUser')->willReturn($user);
+
+		$il10NMock = $this->createMock(IL10N::class);
+		$il10NMock->method('t')->willReturnArgument(0);
+
+		$appConfigMock = $this->createMock(IAppConfig::class);
+		$appConfigMock->method('getValueString')->willReturnCallback(
+			fn (string $app, string $key, string $default = ''): string
+			=> $key === 'openproject_instance_url' ? 'https://op.test' : $default
+		);
+		$userConfigMock = $this->createMock(IUserConfig::class);
+		$userConfigMock->method('getValueString')->willReturn('1');
+
+		$urlGeneratorMock = $this->createMock(IURLGenerator::class);
+		$urlGeneratorMock->method('imagePath')->willReturn('/img/app.svg');
+
+		$navigationManagerMock = $this->createMock(INavigationManager::class);
+		$navigationManagerMock->expects($this->once())->method('add')
+			->with($this->callback(fn (\Closure $closure): bool => $closure() === [
+				'id' => Application::APP_ID,
+				'order' => 10,
+				'href' => 'https://op.test',
+				'icon' => '/img/app.svg',
+				'name' => 'OpenProject',
+			]));
+
+		$app = new Application();
+		$app->registerNavigation(
+			$userSessionMock,
+			$il10NMock,
+			$navigationManagerMock,
+			$urlGeneratorMock,
+			$appConfigMock,
+			$userConfigMock,
 		);
 	}
 }
