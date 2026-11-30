@@ -35,6 +35,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 - Selecting an OpenProject work package does not insert the reference in the Smart Picker [#1200](https://github.com/nextcloud/integration_openproject/pull/1200)
 - Smart picker does not list OpenProject work packages [#1206](https://github.com/nextcloud/integration_openproject/pull/1206)
+- Enable navigation link cause internal server error [#1210](https://github.com/nextcloud/integration_openproject/pull/1210)
 
 ### Changed
 
