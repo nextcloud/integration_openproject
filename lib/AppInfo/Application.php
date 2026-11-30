@@ -89,14 +89,6 @@ class Application extends App implements IBootstrap {
 	 * @var mixed
 	 */
 	private $config;
-	/**
-	 * @var mixed
-	 */
-	private $appConfig;
-	/**
-	 * @var mixed
-	 */
-	private $userConfig;
 
 	/**
 	 * Constructor
@@ -105,10 +97,7 @@ class Application extends App implements IBootstrap {
 	 */
 	public function __construct(array $urlParams = []) {
 		parent::__construct(self::APP_ID, $urlParams);
-
 		$this->config = Server::get(IConfig::class);
-		$this->appConfig = Server::get(IAppConfig::class);
-		$this->userConfig = Server::get(IUserConfig::class);
 	}
 
 	/**
@@ -164,21 +153,26 @@ class Application extends App implements IBootstrap {
 		$context->injectFn(Closure::fromCallable([$this, 'registerNavigation']));
 	}
 
-	public function registerNavigation(IUserSession $userSession): void {
+	public function registerNavigation(
+		IUserSession $userSession,
+		IL10N $l10n,
+		INavigationManager $navigationManager,
+		IURLGenerator $urlGenerator,
+		IAppConfig $appConfig,
+		IUserConfig $userConfig
+	): void {
 		$user = $userSession->getUser();
 		if ($user !== null) {
 			$userId = $user->getUID();
 
-			if ($this->userConfig->getValueString(
+			if ($userConfig->getValueString(
 				$userId,
 				self::APP_ID,
 				'navigation_enabled',
-				$this->appConfig->getValueString(self::APP_ID, 'default_enable_navigation', '0')) === '1') {
-				$openprojectUrl = $this->appConfig->getValueString(self::APP_ID, 'openproject_instance_url', '');
+				$appConfig->getValueString(self::APP_ID, 'default_enable_navigation', '0')) === '1') {
+				$openprojectUrl = $appConfig->getValueString(self::APP_ID, 'openproject_instance_url', '');
 				if ($openprojectUrl !== '') {
-					Server::get(INavigationManager::class)->add(function () use ($openprojectUrl) {
-						$urlGenerator = Server::get(IURLGenerator::class);
-						$l10n = Server::get(IL10N::class);
+					$navigationManager->add(function () use ($openprojectUrl, $l10n, $urlGenerator) {
 						return [
 							'id' => self::APP_ID,
 
