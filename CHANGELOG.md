@@ -21,7 +21,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Removed
 
-## 3.4.0-20261125-nightly
+## 3.4.0-20261203-nightly
 
 ### Added
 
@@ -30,6 +30,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 - Log users connecting and disconnecting their OpenProject account to the audit log [#1195](https://github.com/nextcloud/integration_openproject/pull/1195)
 - Log files linked to and unlinked from OpenProject work packages to the audit log [#1195](https://github.com/nextcloud/integration_openproject/pull/1195)
 - Handle exceeding post_max_size and upload_max_filesize [#1190](https://github.com/nextcloud/integration_openproject/pull/1190)
+- Add owner_file_name property in filesInfo endpoint response [#1189](https://github.com/nextcloud/integration_openproject/pull/1189)
 
 ### Fixed
 
@@ -39,7 +40,6 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Changed
 
-- Add owner_file_name property in filesInfo endpoint response [#1189](https://github.com/nextcloud/integration_openproject/pull/1189)
 - Write the audit log entries through the admin_audit app, with an operation and named parameters, whenever the app is enabled [#1195](https://github.com/nextcloud/integration_openproject/pull/1195)
 - Replace deprecated Nextcloud PHP codes [#1201](https://github.com/nextcloud/integration_openproject/pull/1201)
 
