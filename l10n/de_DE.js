@@ -66,7 +66,7 @@ OC.L10N.register(
     "Yes, I have copied these values" : "Ja, ich habe diese Werte kopiert",
     "URL is invalid" : "URL ist ungültig",
     "The URL should have the form \"https://openproject.org\"" : "Die URL sollte folgende Form haben \"https://openproject.org\"",
-    "There is no valid OpenProject instance listening at that URL, please check the Nextcloud logs" : "Keine gültige OpenProjekt-Instanz horcht auf dieser URL, bitte die Nextcloud-Protokolle prüfen",
+    "There is no valid OpenProject instance listening at that URL, please check the Nextcloud logs" : "Keine gültige OpenProject-Instanz horcht auf dieser URL, bitte die Nextcloud-Protokolle prüfen",
     "Response:" : "Antwort:",
     "Server replied with an error message, please check the Nextcloud logs" : "Der Server hat mit einer Fehlermeldung reagiert. Bitte prüfen Sie die Nextcloud-Protokolle",
     "Documentation" : "Dokumentation",
