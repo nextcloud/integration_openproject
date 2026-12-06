@@ -170,7 +170,7 @@ OC.L10N.register(
     "Files successfully linked: ${getTotalNoOfFilesAlreadyLinkedInChunking}" : "Filer, der er knyttet: ${getTotalNoOfFilesAlreadyLinkedInChunking}",
     "Files failed to be linked: ${getTotalNoOfFilesNotLinkedInChunking}" : "Filer, der ikke kunne knyttes: ${getTotalNoOfFilesNotLinkedInChunking}",
     "${getTotalNoOfFilesAlreadyLinkedInChunking} of ${getTotalNoOfFilesSelectedInChunking} files linked" : "${getTotalNoOfFilesAlreadyLinkedInChunking} af ${getTotalNoOfFilesSelectedInChunking} filer knyttet",
-    "${getProgressValueOfMultipleFilesLinked}%" : "${getProgressValueOfMultipleFilesLinked} %",
+    "${getProgressValueOfMultipleFilesLinked}%" : "${getProgressValueOfMultipleFilesLinked}%",
     "Are you sure you want to unlink the work package?" : "Er du sikker på, at du vil fjerne tilknytningen til arbejdspakken?",
     "Confirm unlink" : "Bekræft fjernelse af tilknytning",
     "Unlink" : "Fjern tilknytning",
