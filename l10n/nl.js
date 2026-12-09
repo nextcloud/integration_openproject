@@ -35,6 +35,7 @@ OC.L10N.register(
     "Details" : "Details",
     "Unexpected Error" : "Onverwachte fout",
     "Start typing to search" : "Begin met typen om te zoeken",
+    "Assignee" : "Toegewezen aan",
     "Select a user or group" : "Kies een gebruiker of groep",
     "Description" : "Omschrijving",
     "Create" : "Creëer",
