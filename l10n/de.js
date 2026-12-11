@@ -157,7 +157,7 @@ OC.L10N.register(
     "Mark as read" : "Als gelesen markieren",
     "Failed to get OpenProject notifications" : "OpenProject-Benachrichtigungen konnten nicht abgerufen werden",
     "Date alert" : "Datums-Erinnerung",
-    "assignee" : "zugewiesen",
+    "assignee" : "Zugewiesene",
     "accountable" : "verantwortlich",
     "watcher" : "Beobachter",
     "commented" : "kommentiert",
