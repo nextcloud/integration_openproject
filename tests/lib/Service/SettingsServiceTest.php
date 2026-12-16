@@ -8,8 +8,11 @@
 namespace OCA\OpenProject\Service;
 
 use InvalidArgumentException;
+use OC\Settings\AuthorizedGroupMapper;
 use OCA\OpenProject\AppInfo\Application;
 use OCA\OpenProject\AuditLog\Operation;
+use OCA\Settings\Service\AuthorizedGroupService;
+use OCA\Settings\Settings\Admin\Users;
 use OCP\Group\ISubAdmin;
 use OCP\IGroup;
 use OCP\IGroupManager;
@@ -27,6 +30,16 @@ class SettingsServiceTest extends TestCase {
 	 *
 	 * @return array
 	 */
+
+	private AuthorizedGroupMapper&MockObject $authorizedGroupMapper;
+	private AuthorizedGroupService $authorizedGroupService;
+
+	protected function setUp(): void {
+		parent::setUp();
+		$this->authorizedGroupMapper = $this->createMock(AuthorizedGroupMapper::class);
+		$this->authorizedGroupService = new AuthorizedGroupService($this->authorizedGroupMapper);
+	}
+
 	private function getSettingsServiceConstructArgs(array $constructParams = []): array {
 		$constructArgs = [
 			// order should be the same as in the constructor
@@ -35,6 +48,7 @@ class SettingsServiceTest extends TestCase {
 			'openProjectAPIService' => $this->createMock(OpenProjectAPIService::class),
 			'secureRandom' => $this->createMock(ISecureRandom::class),
 			'subAdmin' => $this->createMock(ISubAdmin::class),
+			'authorizedGroupService' => $this->authorizedGroupService
 		];
 
 		// replace default mocks with manually passed in mocks
@@ -402,6 +416,7 @@ class SettingsServiceTest extends TestCase {
 		$user = $this->createMock(IUser::class);
 		$group = $this->createMock(IGroup::class);
 		$groupAll = $this->createMock(IGroup::class);
+		$adminGroup = $this->createMock(IGroup::class);
 		$userManager = $this->createMock(IUserManager::class);
 		$groupManager = $this->createMock(IGroupManager::class);
 		$subAdmin = $this->createMock(ISubAdmin::class);
@@ -424,17 +439,30 @@ class SettingsServiceTest extends TestCase {
 				->willReturn($user);
 			$group->expects($this->once())->method('addUser')->with($user);
 			$groupAll->expects($this->once())->method('addUser')->with($user);
-			$groupManager->expects($this->exactly(2))
+			$adminGroup->expects($this->once())->method('addUser')->with($user);
+			$groupManager->expects($this->exactly(3))
 				->method('createGroup')
 				->willReturnMap([
 					[Application::OPEN_PROJECT_ENTITIES_NAME, $group],
-					[Application::OPENPROJECT_ALL_GROUP_NAME, $groupAll]
+					[Application::OPENPROJECT_ALL_GROUP_NAME, $groupAll],
+					[Application::OPENPROJECT_USER_MANAGEMENT_GROUP_NAME, $adminGroup]
 				]);
 			$subAdmin->expects($this->exactly(2))
 				->willReturnCallback(function () use (&$subAdminCalls) {
 					$subAdminCalls[] = func_get_args();
 				})
 				->method('createSubAdmin');
+
+			$this->authorizedGroupMapper->expects($this->once())
+				->method('insert')
+				->willReturnCallback(function ($entity) {
+					$this->assertSame(
+						Application::OPENPROJECT_USER_MANAGEMENT_GROUP_NAME,
+						$entity->getGroupId()
+					);
+					$this->assertSame(Users::class, $entity->getClass());
+					return $entity;
+				});
 
 			$opApiService
 				->expects($this->once())
@@ -449,7 +477,7 @@ class SettingsServiceTest extends TestCase {
 					[
 						'groupfolderId' => 7,
 						'userId' => Application::OPEN_PROJECT_ENTITIES_NAME,
-						'groupIds' => Application::OPEN_PROJECT_ENTITIES_NAME . ', ' . Application::OPENPROJECT_ALL_GROUP_NAME,
+						'groupIds' => Application::OPEN_PROJECT_ENTITIES_NAME . ', ' . Application::OPENPROJECT_ALL_GROUP_NAME . ', ' . Application::OPENPROJECT_USER_MANAGEMENT_GROUP_NAME,
 					],
 				);
 			$opApiService
@@ -478,6 +506,7 @@ class SettingsServiceTest extends TestCase {
 			$opApiService
 				->expects($this->never())
 				->method('isTermsOfServiceAppEnabled');
+			$this->authorizedGroupMapper->expects($this->never())->method('insert');
 		}
 		$service = $this->getSettingsServiceMock(
 			[],
@@ -486,6 +515,7 @@ class SettingsServiceTest extends TestCase {
 				'groupManager' => $groupManager,
 				'openProjectAPIService' => $opApiService,
 				'subAdmin' => $subAdmin,
+				'authorizedGroupService' => $this->authorizedGroupService,
 			],
 		);
 
