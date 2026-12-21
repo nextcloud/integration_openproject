@@ -30,7 +30,7 @@ class FeatureContext implements Context {
 	public const APP_ID = "integration_openproject";
 	public const OPENPROJECT_USER = "OpenProject";
 	public const OPENPROJECT_TEAM_FOLDER = "OpenProject";
-	public const OPENPROJECT_GROUPS = ["OpenProject", "OpenProjectNoAutomaticProjectFolders"];
+	public const OPENPROJECT_GROUPS = ["OpenProject", "OpenProjectNoAutomaticProjectFolders", "__OpenProject_internal_user_management"];
 
 	/**
 	 * list of users that were created on the local server during test runs
