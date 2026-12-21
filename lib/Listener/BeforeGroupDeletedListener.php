@@ -40,7 +40,7 @@ class BeforeGroupDeletedListener implements IEventListener {
 		}
 
 		$group = $event->getGroup()->getGID();
-		if ($group === Application::OPEN_PROJECT_ENTITIES_NAME || $group === Application::OPENPROJECT_ALL_GROUP_NAME) {
+		if ($group === Application::OPEN_PROJECT_ENTITIES_NAME || $group === Application::OPENPROJECT_ALL_GROUP_NAME || $group === Application::OPENPROJECT_USER_MANAGEMENT_GROUP_NAME) {
 			$troubleshootLink = 'https://www.openproject.org/docs/system-admin-guide/integrations/nextcloud/#troubleshooting';
 			$this->logger->error(
 				"Group '$group' is needed to be protected by the app 'OpenProject Integration', thus cannot be deleted." .
