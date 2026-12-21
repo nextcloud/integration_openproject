@@ -10,6 +10,8 @@ namespace OCA\OpenProject\Service;
 use InvalidArgumentException;
 use OCA\OpenProject\AppInfo\Application;
 use OCA\OpenProject\AuditLog\Operation;
+use OCA\Settings\Service\AuthorizedGroupService;
+use OCA\Settings\Settings\Admin\Users;
 use OCP\Group\ISubAdmin;
 use OCP\IGroupManager;
 use OCP\IUserManager;
@@ -44,6 +46,7 @@ class SettingsService {
 		private OpenProjectAPIService $openprojectAPIService,
 		private ISecureRandom $secureRandom,
 		private ISubAdmin $subAdmin,
+		private AuthorizedGroupService $authorizedGroupService,
 	) {
 	}
 
@@ -254,8 +257,11 @@ class SettingsService {
 			$user = $this->userManager->createUser(Application::OPEN_PROJECT_ENTITIES_NAME, $password);
 			$group = $this->groupManager->createGroup(Application::OPEN_PROJECT_ENTITIES_NAME);
 			$allGroup = $this->groupManager->createGroup(Application::OPENPROJECT_ALL_GROUP_NAME);
+			$userManagementGroup = $this->groupManager->createGroup(Application::OPENPROJECT_USER_MANAGEMENT_GROUP_NAME);
 			$group->addUser($user);
 			$allGroup->addUser($user);
+			$userManagementGroup->addUser($user);
+			$this->authorizedGroupService->create(Application::OPENPROJECT_USER_MANAGEMENT_GROUP_NAME, Users::class);
 			$this->subAdmin->createSubAdmin($user, $group);
 			$this->subAdmin->createSubAdmin($user, $allGroup);
 			$groupfolderId = $this->openprojectAPIService->createGroupfolder();
@@ -265,7 +271,7 @@ class SettingsService {
 				[
 					'groupfolderId' => $groupfolderId,
 					'userId' => Application::OPEN_PROJECT_ENTITIES_NAME,
-					'groupIds' => Application::OPEN_PROJECT_ENTITIES_NAME . ', ' . Application::OPENPROJECT_ALL_GROUP_NAME,
+					'groupIds' => Application::OPEN_PROJECT_ENTITIES_NAME . ', ' . Application::OPENPROJECT_ALL_GROUP_NAME . ', ' . Application::OPENPROJECT_USER_MANAGEMENT_GROUP_NAME,
 				],
 			);
 			if ($this->openprojectAPIService->isTermsOfServiceAppEnabled() && $this->userManager->userExists(Application::OPEN_PROJECT_ENTITIES_NAME)) {
