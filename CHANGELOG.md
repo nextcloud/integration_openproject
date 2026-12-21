@@ -21,7 +21,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Removed
 
-## 3.4.0-20261203-nightly
+## 3.4.0-20261221-nightly
 
 ### Added
 
