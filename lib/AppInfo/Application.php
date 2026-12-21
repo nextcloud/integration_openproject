@@ -15,6 +15,7 @@ use OCA\OpenProject\Capabilities;
 use OCA\OpenProject\Dashboard\OpenProjectWidget;
 use OCA\OpenProject\Listener\BeforeGroupDeletedListener;
 use OCA\OpenProject\Listener\BeforeNodeInsideOpenProjectGroupfilderChangedListener;
+use OCA\OpenProject\Listener\BeforeUserAddedListener;
 use OCA\OpenProject\Listener\BeforeUserDeletedListener;
 use OCA\OpenProject\Listener\LoadAdditionalScriptsListener;
 use OCA\OpenProject\Listener\LoadSidebarScript;
@@ -22,6 +23,7 @@ use OCA\OpenProject\Listener\OpenProjectReferenceListener;
 use OCA\OpenProject\Listener\TermsOfServiceEventListener;
 use OCA\OpenProject\Listener\UserChangedListener;
 use OCA\OpenProject\Listener\UserLoggedInEventListener;
+use OCA\OpenProject\Listener\UserRemovedListener;
 use OCA\OpenProject\Reference\WorkPackageReferenceProvider;
 use OCA\OpenProject\Search\OpenProjectSearchProvider;
 use OCA\TermsOfService\Events\SignaturesResetEvent;
@@ -36,6 +38,8 @@ use OCP\Collaboration\Reference\RenderReferenceEvent;
 use OCP\Files\Events\Node\BeforeNodeDeletedEvent;
 use OCP\Files\Events\Node\BeforeNodeRenamedEvent;
 use OCP\Group\Events\BeforeGroupDeletedEvent;
+use OCP\Group\Events\BeforeUserAddedEvent;
+use OCP\Group\Events\UserRemovedEvent;
 use OCP\IConfig;
 use OCP\IGroupManager;
 use OCP\IL10N;
@@ -59,6 +63,7 @@ class Application extends App implements IBootstrap {
 	public const APP_ID = 'integration_openproject';
 	public const OPEN_PROJECT_ENTITIES_NAME = 'OpenProject';
 	public const OPENPROJECT_ALL_GROUP_NAME = 'OpenProjectNoAutomaticProjectFolders';
+	public const OPENPROJECT_USER_MANAGEMENT_GROUP_NAME = '__OpenProject_internal_user_management';
 	public const OPENPROJECT_API_SCOPES = ['api_v3'];
 
 	public const AUTH_METHOD_OAUTH = 'oauth2';
@@ -133,6 +138,8 @@ class Application extends App implements IBootstrap {
 		$context->registerEventListener(UserChangedEvent::class, UserChangedListener::class);
 		$context->registerEventListener(UserLoggedInEvent::class, UserLoggedInEventListener::class);
 		$context->registerEventListener(AppEnableEvent::class, TermsOfServiceEventListener::class);
+		$context->registerEventListener(BeforeUserAddedEvent::class, BeforeUserAddedListener::class);
+		$context->registerEventListener(UserRemovedEvent::class, UserRemovedListener::class);
 
 		/** @psalm-suppress InvalidArgument */
 		$context->registerEventListener(SignaturesResetEvent::class, TermsOfServiceEventListener::class);
