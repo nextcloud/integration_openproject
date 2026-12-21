@@ -183,7 +183,7 @@ function add_scope_to_client() {
     local scope_id="$2"
 
     response_status=$(
-        $CURL -XPUT "$KC_URL/admin/realms/$KC_REALM_NAME/clients/$client_id/optional-client-scopes/$scope_id" \
+        $CURL -XPUT "$KC_URL/admin/realms/$KC_REALM_NAME/clients/$client_id/default-client-scopes/$scope_id" \
             -s -o /dev/null -w "%{http_code}" \
             -H "Authorization: Bearer $TOKEN"
     )
