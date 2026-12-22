@@ -40,10 +40,9 @@ class UserRemovedListener implements IEventListener {
 		$groupID = $group->getGID();
 		if ($groupID === Application::OPENPROJECT_USER_MANAGEMENT_GROUP_NAME && $user->getUID() === Application::OPEN_PROJECT_ENTITIES_NAME) {
 			$group->addUser($user);
-			$this->logger->error("Group '$groupID' is needed to be protected by the app 'OpenProject Integration' and user '" . Application::OPEN_PROJECT_ENTITIES_NAME . "' shouldnot be removed from the group, thus the user is added back.");
-			throw new OCSBadRequestException(
-				"<p>&nbsp;Group '$groupID' is needed to be protected by the app 'OpenProject Integration' and user '" . Application::OPEN_PROJECT_ENTITIES_NAME . "'  shouldnot removed from the group, thus the user is added back.</p>"
-			);
+			$message = 'User "' . Application::OPEN_PROJECT_ENTITIES_NAME . '" cannot be removed from the group "' . $groupID . '".';
+			$this->logger->error($message);
+			throw new OCSBadRequestException('<p>&nbsp;' . $message . '</p>');
 		}
 	}
 }
