@@ -38,10 +38,9 @@ class BeforeUserAddedListener implements IEventListener {
 		$userID = $event->getUser()->getUID();
 		$groupID = $event->getGroup()->getGID();
 		if ($groupID === Application::OPENPROJECT_USER_MANAGEMENT_GROUP_NAME && $userID !== Application::OPEN_PROJECT_ENTITIES_NAME) {
-			$this->logger->error("Group '$groupID' is needed to be protected by the app 'OpenProject Integration', thus user other than '" . Application::OPEN_PROJECT_ENTITIES_NAME . "' cannot be added to the group.");
-			throw new OCSBadRequestException(
-				"<p>&nbsp;Group '$groupID' is needed to be protected by the app 'OpenProject Integration', thus user other than '" . Application::OPEN_PROJECT_ENTITIES_NAME . "' cannot be added to the group.</p>"
-			);
+			$message = 'Only user "' . Application::OPEN_PROJECT_ENTITIES_NAME . '" can be a member of the group "' . $groupID . '".';
+			$this->logger->error($message);
+			throw new OCSBadRequestException('<p>&nbsp;' . $message . '</p>');
 		}
 	}
 }
