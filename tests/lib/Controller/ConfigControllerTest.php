@@ -7,11 +7,14 @@
 
 namespace OCA\OpenProject\Controller;
 
+use OC\Settings\AuthorizedGroupMapper;
 use OCA\OAuth2\Controller\SettingsController;
+use OCA\OAuth2\Db\Client;
 use OCA\OpenProject\AppInfo\Application;
 use OCA\OpenProject\Service\OauthService;
 use OCA\OpenProject\Service\OpenProjectAPIService;
 use OCA\OpenProject\Service\SettingsService;
+use OCA\Settings\Service\AuthorizedGroupService;
 use OCP\AppFramework\Http;
 use OCP\DB\Exception;
 use OCP\Group\ISubAdmin;
@@ -34,6 +37,15 @@ class ConfigControllerTest extends TestCase {
 	 * @var IUser|bool
 	 */
 	private $user1 = false;
+
+	private AuthorizedGroupMapper&MockObject $authorizedGroupMapper;
+	private AuthorizedGroupService $authorizedGroupService;
+
+	protected function setUp(): void {
+		parent::setUp();
+		$this->authorizedGroupMapper = $this->createMock(AuthorizedGroupMapper::class);
+		$this->authorizedGroupService = new AuthorizedGroupService($this->authorizedGroupMapper);
+	}
 
 	protected function tearDown(): void {
 		if ($this->user1 instanceof IUser) {
@@ -120,6 +132,7 @@ class ConfigControllerTest extends TestCase {
 			$this->createMock(OpenProjectAPIService::class),
 			$this->createMock(ISecureRandom::class),
 			$this->createMock(ISubAdmin::class),
+			$this->authorizedGroupService,
 		);
 	}
 
