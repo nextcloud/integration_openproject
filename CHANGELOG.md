@@ -21,6 +21,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Removed
 
+## 2.12.1-20261223-nightly
+
+### Fixed
+
+- Broken "Automatically Managed Project Folders" feature [#1222](https://github.com/nextcloud/integration_openproject/pull/1222)
+
 ## 2.12.0 - 2026-09-10
 
 ### Added
