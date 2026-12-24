@@ -1,6 +1,6 @@
 {
   "name": "integration_openproject",
-  "version": "3.4.0-20261223-nightly",
+  "version": "3.4.0",
   "description": "OpenProject Integration",
   "directories": {
     "test": "tests"
