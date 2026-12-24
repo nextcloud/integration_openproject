@@ -21,7 +21,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Removed
 
-## 3.4.0-20261223-nightly
+## 3.4.0 - 2026-12-24
 
 ### Added
 
@@ -43,8 +43,6 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 - Write the audit log entries through the admin_audit app, with an operation and named parameters, whenever the app is enabled [#1195](https://github.com/nextcloud/integration_openproject/pull/1195)
 - Replace deprecated Nextcloud PHP codes [#1201](https://github.com/nextcloud/integration_openproject/pull/1201)
-
-### Removed
 
 ## 3.3.0 - 2026-10-29
 
