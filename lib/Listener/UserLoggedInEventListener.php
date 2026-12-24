@@ -36,7 +36,13 @@ class UserLoggedInEventListener implements IEventListener {
 			return;
 		}
 
-		if ($event->getUid() === Application::OPEN_PROJECT_ENTITIES_NAME && $event->isTokenLogin()) {
+		if (method_exists($event, 'getUid')) {
+			$userID = $event->getUid();
+		} else {
+			$userID = $event->getUser()->getUID();
+		}
+
+		if ($userID === Application::OPEN_PROJECT_ENTITIES_NAME && $event->isTokenLogin()) {
 			// set the last-password-confirm session variable to allow OpenProject user
 			// to perform actions using app-password without requiring password confirmation
 			$this->session->set('last-password-confirm', $this->timeFactory->getTime());
