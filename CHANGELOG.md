@@ -25,7 +25,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Fixed
 
-- Broken "Automatically Managed Project Folders" feature [#1222](https://github.com/nextcloud/integration_openproject/pull/1222)
+- Fix: Broken "Automatically Managed Project Folders" feature [#1222](https://github.com/nextcloud/integration_openproject/pull/1222)
+- Fix: Cannot login user in Nextcloud 30 [#1227](https://github.com/nextcloud/integration_openproject/pull/1227)
 
 ## 2.12.0 - 2026-09-10
 
