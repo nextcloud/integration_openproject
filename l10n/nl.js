@@ -163,7 +163,7 @@ OC.L10N.register(
     "commented" : "gereageerd",
     "mentioned" : "vermeld",
     "Notifications associated with Work package marked as read" : "Meldingen van het werkpakket gemarkeerd als gelezen",
-    "Failed to mark notifications as read" : "Kan meldingen niet markeren als gelezen",
+    "Failed to mark notifications as read" : "Kan meldingen niet als gelezen markeren",
     "Failed to link selected files to work package" : "Kan de geselecteerde bestanden niet aan het werkpakket koppelen",
     "Retry linking remaining files" : "Koppelen van de overige bestanden opnieuw proberen",
     "Files selected: ${getTotalNoOfFilesSelectedInChunking}" : "Geselecteerde bestanden: ${getTotalNoOfFilesSelectedInChunking}",
