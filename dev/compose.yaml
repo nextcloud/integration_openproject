@@ -122,6 +122,17 @@ services:
       OPENPROJECT_SSRF_PROTECTION_IP_ALLOWLIST: '0.0.0.0/0,::0/0'
       OPENPROJECT_DEFAULT__LANGUAGE: en
       OPENPROJECT_ONBOARDING__ENABLED: false
+      OPENPROJECT_OPENID__CONNECT_KEYCLOAK_DISPLAY__NAME: Keycloak
+      OPENPROJECT_OPENID__CONNECT_KEYCLOAK_HOST: keycloak.local
+      OPENPROJECT_OPENID__CONNECT_KEYCLOAK_IDENTIFIER: openproject
+      OPENPROJECT_OPENID__CONNECT_KEYCLOAK_SECRET: openproject-secret
+      OPENPROJECT_OPENID__CONNECT_KEYCLOAK_AUTHORIZATION__ENDPOINT: https://keycloak.local/realms/opnc/protocol/openid-connect/auth
+      OPENPROJECT_OPENID__CONNECT_KEYCLOAK_TOKEN__ENDPOINT: https://keycloak.local/realms/opnc/protocol/openid-connect/token
+      OPENPROJECT_OPENID__CONNECT_KEYCLOAK_USERINFO__ENDPOINT: https://keycloak.local/realms/opnc/protocol/openid-connect/userinfo
+      OPENPROJECT_OPENID__CONNECT_KEYCLOAK_ISSUER: https://keycloak.local/realms/opnc
+      OPENPROJECT_OPENID__CONNECT_KEYCLOAK_JWKS__URI: https://keycloak.local/realms/opnc/protocol/openid-connect/certs
+      OPENPROJECT_OPENID__CONNECT_KEYCLOAK_POST__LOGOUT__REDIRECT__URI: https://openproject.local/
+      OPENPROJECT_OPENID__CONNECT_KEYCLOAK_GRANT__TYPES__SUPPORTED: 'authorization_code implicit urn:ietf:params:oauth:grant-type:token-exchange'
     volumes:
       - ./openproject.sh:/openproject.sh
       - ./certs:/certs:ro
