@@ -32,13 +32,19 @@
    cd dev
    ```
 
-3. Copy the `.env` file from the example and add the configuration values
+3. Install SSL certificates
+
+   ```bash
+   bash ./install_certs.sh
+   ```
+
+4. Copy the `.env` file from the example and add the configuration values
 
    ```bash
    cp .env.example .env
    ```
 
-4. Start the services
+5. Start the services
 
    ```bash
    docker compose up
@@ -51,14 +57,6 @@
    > ```bash
    > cp compose.override.yaml.example compose.override.yaml
    > ```
-
-5. Once the services are up, add the certificates to the system and browser trust store
-
-   ```bash
-   bash ./ssl.sh
-   ```
-
-   **NOTE:** Restart the browser after adding the certificates to the trust store.
 
 6. Access the services:
 
