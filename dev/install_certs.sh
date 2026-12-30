@@ -5,6 +5,11 @@
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CERTS_DIR=$SCRIPT_DIR/certs
 
+# install mkcert if not available
+if ! command -v mkcert &> /dev/null; then
+    sudo apt update && sudo apt install -y mkcert
+fi
+
 mkdir -p $CERTS_DIR
 
 mkcert -install
