@@ -327,7 +327,7 @@ EOF
 
   if ! [[ $(echo "$nc_oidc_client_response" | jq -r '.name') = "$NC_OIDC_OP_CLIENT_NAME" ]]; then
     log_info "The response is missing openproject_client_name"
-    log_error "[OIDC app]:Failed when creating '$NC_OIDC_OP_CLIENT_NAME' oidc client"
+    log_error "[OIDC app] Failed to create '$NC_OIDC_OP_CLIENT_NAME' oidc client"
     exit 1
   fi
 
@@ -595,13 +595,18 @@ elif [[ "$NC_INTEGRATION_TOKEN_EXCHANGE" == "true" ]] && [[ -z $NC_INTEGRATION_O
   exit 1
 fi
 
+# add targeted audience client ID to the request body only if provided
+TARGETED_AUD_ID_PROP=""
+if [[ -n "$NC_INTEGRATION_OP_CLIENT_ID" ]]; then
+  TARGETED_AUD_ID_PROP=$(printf '\n    "targeted_audience_client_id": "%s",' "$NC_INTEGRATION_OP_CLIENT_ID")
+fi
+
 cat >${INTEGRATION_SETUP_TEMP_DIR}/request_body_4_nc_integration_setup.json <<EOF
 {
   "values":{
     "openproject_instance_url": "$OP_HOST",
     "sso_provider_type": "$NC_INTEGRATION_PROVIDER_TYPE",
-    "authorization_method": "oidc",
-    "targeted_audience_client_id" : "$NC_INTEGRATION_OP_CLIENT_ID",
+    "authorization_method": "oidc",$TARGETED_AUD_ID_PROP
     "default_enable_navigation": $NC_INTEGRATION_ENABLE_NAVIGATION,
     "default_enable_unified_search": $NC_INTEGRATION_ENABLE_SEARCH,
     "setup_project_folder": $SETUP_PROJECT_FOLDER,
