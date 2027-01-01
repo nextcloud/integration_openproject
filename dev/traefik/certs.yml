@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 Jankari Tech Pvt. Ltd.
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+tls:
+  certificates:
+    - certFile: /certs/ssl.crt
+      keyFile: /certs/ssl.key
+      stores:
+        - default

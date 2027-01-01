@@ -8,12 +8,11 @@ echo "-----------------------------------------------------------"
 echo "[INFO] Installing CA certificates..."
 echo "-----------------------------------------------------------"
 
-STEP_CERTS_DIR="/step/certs"
+CERTS_DIR="/certs"
 
-if [ -d "$STEP_CERTS_DIR" ]; then
-    rm -rf /etc/ssl/certs/Step_Root_CA.pem /usr/local/share/ca-certificates/Step_Root_CA.crt
+if [ -d "$CERTS_DIR" ]; then
     echo "[INFO] Linking root CA certificate..."
-    cp "$STEP_CERTS_DIR"/root_ca.crt /usr/local/share/ca-certificates/Step_Root_CA.crt
+    cp "$CERTS_DIR"/rootCA.pem /usr/local/share/ca-certificates/mkcert-RootCA.crt
     update-ca-certificates
 fi
 
