@@ -28,7 +28,7 @@
     "Enable navigation link" : "Aktivera navigeringslänk",
     "Enable unified search for tickets" : "Aktivera enhetlig sökning efter ärenden",
     "Administration Settings > OpenProject" : "Administratörsinställningar > OpenProject",
-    "Some OpenProject Integration application settings are not working. Configure the OpenProject Integration in: {htmlLink}" : "Vissa inställningar för OpenProject-integreringen fungerar inte. Konfigurera OpenProject-integreringen på nytt.",
+    "Some OpenProject Integration application settings are not working. Configure the OpenProject Integration in: {htmlLink}" : "Vissa inställningar för OpenProject-integreringen fungerar inte. Konfigurera OpenProject-integreringen under: {htmlLink}",
     "Some OpenProject Integration application settings are not working. Please contact your Nextcloud administrator." : "Vissa inställningar för OpenProject-integreringen fungerar inte. Kontakta Nextcloud-administratören.",
     "Failed to redirect to OpenProject" : "Det gick inte att omdirigera till OpenProject",
     "Connect to OpenProject" : "Anslut till OpenProject",
