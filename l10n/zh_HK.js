@@ -115,7 +115,7 @@ OC.L10N.register(
     "Sign Terms of services" : "簽署服務條款",
     "Copied!" : "已複製！",
     "Copy value" : "複製值",
-    "Copied to the clipboard" : "已複製到剪貼板",
+    "Copied to the clipboard" : "已複製到剪貼簿",
     "Details" : "細節",
     "setting up a Nextcloud file storage" : "設定 Nextcloud 檔案存儲",
     "Visit our documentation for in-depth information on {htmlLink} integration." : "請造訪我們的文檔，以了解有關 {htmlLink} 整合的深入資訊。",
